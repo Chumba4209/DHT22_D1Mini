@@ -7,7 +7,7 @@ app = Flask(__name__)
 
 # MongoDB connection
 client = MongoClient("localhost", 27017)
-db = client["C3"]
+db = client["D1_Mini"]
 collection_dht22 = db["dht22"]
 
 print("MongoDB connected:", client, db, collection_dht22)

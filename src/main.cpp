@@ -8,14 +8,14 @@
 #include <Adafruit_SSD1306.h>
 #include <DHT.h>
 
-// -------- WiFi --------
-const char* ssid = "Robotics Institute of Kenya";
-const char* password = "RObOT1C&#357";
+//  WiFi 
+const char* ssid = "Lukrasta";
+const char* password = "Cycy12345";
 
-// -------- Flask Server --------
-String serverURL = "http://192.168.1.56:5000/api/dht22";
+//  Flask Server 
+String serverURL = "http://192.168.100.4:5000/api/dht22";
 
-// -------- OLED --------
+//  OLED 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_RESET -1
@@ -23,8 +23,8 @@ String serverURL = "http://192.168.1.56:5000/api/dht22";
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
-// -------- DHT22 --------
-#define DHTPIN D7      // GPIO13 on D1 Mini
+//  DHT22 
+#define DHTPIN D4      // GPIO13 on D1 Mini
 #define DHTTYPE DHT22
 DHT dht(DHTPIN, DHTTYPE);
 
@@ -67,13 +67,13 @@ void loop() {
     return;
   }
 
-  // -------- Serial --------
+  //  Serial 
   Serial.printf(
     "TempC: %.2f C | TempF: %.2f F | Humidity: %.2f %%\n",
     tempC, tempF, humidity
   );
 
-  // -------- OLED --------
+  //  OLED 
   display.clearDisplay();
   display.setTextSize(1);
   display.setTextColor(SSD1306_WHITE);
@@ -92,7 +92,7 @@ void loop() {
 
   display.display();
 
-  // -------- Send to MongoDB --------
+  //  Send to MongoDB 
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
     WiFiClient client;
